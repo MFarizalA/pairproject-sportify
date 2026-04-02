@@ -195,19 +195,115 @@ This starts MySQL on port `3306` and auto-runs `ddl.sql` to create all tables.
 
 ### 2. Run the application
 
+#### Linux / Mac
 ```bash
-# Using Docker DB
+# Run directly
 DB_URL="sportify:sportify123@tcp(localhost:3306)/pair_project_phase_1?parseTime=true" go run main.go
 
-# Or run without env var and enter the URL when prompted
+# Or build first, then run
+go build -o sportify main.go
+DB_URL="sportify:sportify123@tcp(localhost:3306)/pair_project_phase_1?parseTime=true" ./sportify
+```
+
+#### Windows PowerShell
+```powershell
+# Run directly
+$env:DB_URL="sportify:sportify123@tcp(localhost:3306)/pair_project_phase_1?parseTime=true"; go run main.go
+
+# Or build first, then run
+go build -o sportify.exe main.go
+$env:DB_URL="sportify:sportify123@tcp(localhost:3306)/pair_project_phase_1?parseTime=true"; ./sportify.exe
+```
+
+#### Windows CMD
+```cmd
+:: Run directly
+set DB_URL=sportify:sportify123@tcp(localhost:3306)/pair_project_phase_1?parseTime=true && go run main.go
+
+:: Or build first, then run
+go build -o sportify.exe main.go
+set DB_URL=sportify:sportify123@tcp(localhost:3306)/pair_project_phase_1?parseTime=true && sportify.exe
+```
+
+#### Without env var (all platforms)
+```bash
 go run main.go
+# The app will prompt: "Enter database URL (user:password@tcp(host:port)/dbname):"
+# Enter: sportify:sportify123@tcp(localhost:3306)/pair_project_phase_1
 ```
 
 Default login credentials (seeded by `ddl.sql`):
 - Email: `admin@sportify.com`
 - Password: `admin123`
 
-### 3. Run unit tests
+### 3. Using the Application
+
+After logging in, the main menu appears. Follow this recommended order when using the app for the first time:
+
+**Step 1 — Add Categories** (option `2`)
+```
+--- Category Management ---
+1. View All Categories
+2. Add Category        ← start here
+3. Update Category
+4. Delete Category
+0. Back
+```
+Example categories: `Footwear`, `Apparel`, `Equipment`
+
+---
+
+**Step 2 — Add Products** (option `1`)
+```
+--- Product Management ---
+2. Add Product
+```
+You will be asked for: name, price, description, category ID, and stock quantity.
+
+---
+
+**Step 3 — Add Payment Methods** (option `5`)
+```
+--- Payment Method Management ---
+2. Add Payment Method
+```
+Example: `Credit Card`, `Cash`, `Bank Transfer`
+
+---
+
+**Step 4 — Add Customers** (option `3`)
+```
+--- Customer Management ---
+2. Add Customer
+```
+You will be asked for: name, email, password, and address.
+
+---
+
+**Step 5 — Create a Transaction** (option `4`)
+```
+--- Transaction Management ---
+2. Create Transaction
+```
+Flow:
+1. Select a customer by ID
+2. Select a payment method by number
+3. Add products one by one (enter product ID and quantity)
+4. Enter `0` when done adding products → transaction is saved
+
+---
+
+**Step 6 — View Reports** (option `6`)
+```
+--- Reports ---
+1. Stock Report       → products sorted by stock (low stock flagged)
+2. Customer Report    → customers ranked by total orders
+3. Transaction Report → all transactions with grand total
+```
+
+---
+
+### 4. Run unit tests
 
 ```bash
 go test ./handler/... -v
