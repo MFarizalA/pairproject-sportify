@@ -13,7 +13,8 @@ import (
 func Connect() (*sql.DB, error) {
 	dsn := os.Getenv("DB_URL")
 	if dsn == "" {
-		fmt.Print("Enter database URL (user:password@tcp(host:port)/dbname): ")
+		// fmt.Print("Enter database URL (user:password@tcp(host:port)/dbname): ")
+		fmt.Print("Enter database URL (root:haffasb123@tcp(localhost:3306)/pair_project_phase_1): ")
 		reader := bufio.NewReader(os.Stdin)
 		input, _ := reader.ReadString('\n')
 		dsn = strings.TrimSpace(input)
