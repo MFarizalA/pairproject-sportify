@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+
 	"pairproject-sportify/config"
 	"pairproject-sportify/migration"
 )
@@ -35,5 +36,5 @@ func main() {
 		return
 	}
 
-	fmt.Println("Migration success 🚀")
+	fmt.Println("Migration success")
 }
