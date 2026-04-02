@@ -43,19 +43,21 @@ func showStockReport(db *sql.DB) {
 		return
 	}
 	fmt.Println("\n========== STOCK REPORT ==========")
-	fmt.Printf("%-5s %-25s %-15s %-10s %-10s\n", "ID", "Product", "Category", "Stock", "Price")
-	fmt.Println(strings.Repeat("-", 70))
-	for _, r := range report {
+	fmt.Printf("%-4s %-5s %-25s %-15s %-8s %-10s\n", "No.", "ID", "Product", "Category", "Stock", "Price")
+	fmt.Println(strings.Repeat("-", 75))
+
+	for i, r := range report {
 		status := ""
 		if r.Stock == 0 {
 			status = " [OUT OF STOCK]"
 		} else if r.Stock < 10 {
 			status = " [LOW STOCK]"
 		}
-		fmt.Printf("%-5d %-25s %-15s %-10d %-10.2f%s\n",
-			r.ProductID, r.ProductName, r.CategoryName, r.Stock, r.Price, status)
+		// i+1 for Rank, r.ProductID for the actual Database ID
+		fmt.Printf("%-4d %-5d %-25s %-15s %-8d %-10.2f%s\n",
+			i+1, r.ProductID, r.ProductName, r.CategoryName, r.Stock, r.Price, status)
 	}
-	fmt.Println(strings.Repeat("=", 70))
+	fmt.Println(strings.Repeat("=", 75))
 }
 
 func showCustomerReport(db *sql.DB) {
@@ -65,12 +67,14 @@ func showCustomerReport(db *sql.DB) {
 		return
 	}
 	fmt.Println("\n========== CUSTOMER REPORT ==========")
-	fmt.Printf("%-5s %-20s %-30s %-12s\n", "ID", "Name", "Email", "Total Orders")
-	fmt.Println(strings.Repeat("-", 72))
-	for _, r := range report {
-		fmt.Printf("%-5d %-20s %-30s %-12d\n", r.CustomerID, r.Name, r.Email, r.TotalOrders)
+	fmt.Printf("%-4s %-5s %-20s %-30s %-12s\n", "No.", "ID", "Name", "Email", "Total Orders")
+	fmt.Println(strings.Repeat("-", 78))
+
+	for i, r := range report {
+		fmt.Printf("%-4d %-5d %-20s %-30s %-12d\n",
+			i+1, r.CustomerID, r.Name, r.Email, r.TotalOrders)
 	}
-	fmt.Println(strings.Repeat("=", 72))
+	fmt.Println(strings.Repeat("=", 78))
 }
 
 func showTransactionReport(db *sql.DB) {
